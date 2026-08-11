@@ -1,0 +1,8 @@
+[build]
+builder = "NIXPACKS"
+buildCommand = "cp prisma/schema.production.prisma prisma/schema.prisma && npm install && npx prisma generate && npx prisma db push --accept-data-loss && node prisma/seed.js"
+
+[deploy]
+startCommand = "node src/server.js"
+restartPolicyType = "ON_FAILURE"
+restartPolicyMaxRetries = 5
