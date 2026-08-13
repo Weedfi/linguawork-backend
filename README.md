@@ -18,7 +18,7 @@ Node.js + Express backend with JWT authentication, Prisma ORM, and Google Gemini
 
 ## 📖 Overview
 
-This repository contains the **backend REST API** for LinguaWork AI, a bachelor's thesis project at the University of Gdańsk. The server handles:
+This repository contains the **backend REST API** for LinguaWork AI. The server handles:
 
 - **User authentication** (JWT + bcrypt password hashing)
 - **Role-based access control** (Employee / Trainer / Admin)
@@ -40,7 +40,6 @@ This repository contains the **backend REST API** for LinguaWork AI, a bachelor'
 | **Auth** | jsonwebtoken + bcryptjs | Token-based authentication |
 | **Validation** | Zod | Runtime input validation |
 | **AI** | Google Gemini API | LLM for conversations & evaluation |
-| **CORS** | cors package | Cross-origin resource sharing |
 
 ---
 
@@ -70,35 +69,6 @@ This repository contains the **backend REST API** for LinguaWork AI, a bachelor'
         │   PostgreSQL DB   │    │  Google Gemini    │
         │   (via Prisma)    │    │       API         │
         └───────────────────┘    └───────────────────┘
-```
-
----
-
-## 📁 Project Structure
-
-```
-linguawork-backend/
-├── prisma/
-│   ├── schema.prisma              # Development schema (SQLite)
-│   ├── schema.production.prisma   # Production schema (PostgreSQL)
-│   └── seed.js                    # Demo data seeder
-├── src/
-│   ├── server.js                  # Express entry point
-│   ├── lib/
-│   │   ├── prisma.js              # Prisma client singleton
-│   │   ├── gemini.js              # Gemini API integration + scenarios
-│   │   └── streak.js              # Daily activity streak logic
-│   ├── middleware/
-│   │   └── auth.js                # JWT verification + role checks
-│   └── routes/
-│       ├── auth.js                # POST /register, /login, GET /me
-│       ├── ai.js                  # POST /chat, /evaluate, GET /sessions
-│       ├── lessons.js             # GET /lessons, POST /complete, /stats
-│       └── trainer.js             # GET /employees, POST /assignments
-├── package.json
-├── railway.toml                   # Deployment config for Railway
-├── .env.example
-└── .gitignore
 ```
 
 ---
@@ -267,74 +237,11 @@ The trainer account has access to a pre-populated team of 6 employees with reali
 
 ---
 
-## 🎯 Production Deployment
-
-### Deploying to Railway
-
-The [`railway.toml`](railway.toml) file is pre-configured for deployment:
-
-```bash
-# 1. Push to GitHub
-git push origin main
-
-# 2. Connect Railway to your GitHub repo
-# https://railway.app/new
-
-# 3. Railway will automatically:
-#    - Detect Node.js project
-#    - Run: npm install && npx prisma generate && npx prisma db push
-#    - Start: node src/server.js
-```
-
-### Deploying to Render, Fly.io, or Others
-
-The server is a standard Node.js Express app. Any Node.js hosting platform works. Just ensure:
-
-1. Set environment variables in your platform's dashboard
-2. Set start command: `node src/server.js`
-3. Set build command: `npm install && npx prisma generate && npx prisma db push`
-4. Optionally run seed: `node prisma/seed.js`
-
-### Database Setup
-
-For production, use **PostgreSQL** instead of SQLite:
-
-1. Copy `prisma/schema.production.prisma` over `prisma/schema.prisma`
-2. Set `DATABASE_URL` to your PostgreSQL connection string
-3. Run `npx prisma db push`
-
-Recommended free PostgreSQL providers:
-- [Neon](https://neon.tech) — serverless Postgres, generous free tier
-- [Supabase](https://supabase.com) — Postgres + auth + storage
-- [Railway](https://railway.app) — Postgres addon
-
----
-
-## 🎓 Academic Context
-
-Part of a bachelor's thesis at the **University of Gdańsk**:
-
-> *Wykorzystanie technologii sztucznej inteligencji opartej na modelach językowych dla rozwijania kompetencji językowych pracowników*
-
-| Field | Detail |
-|---|---|
-| **Institution** | Uniwersytet Gdański |
-| **Faculty** | Informatyka i Ekonometria |
-| **Supervisor** | dr hab. Michał Kuciapski |
-| **Year** | 2026 |
-
-See the [main frontend repo](https://github.com/Weedfi/linguawork-react) for the complete project description.
-
----
-
 ## 👤 Author
 
 <div align="center">
 
 ### Dawid Filas
-**Junior Fullstack Developer** · University of Gdańsk
-
-Open to Junior Fullstack Developer positions.
 
 [![Email](https://img.shields.io/badge/Email-dawidfilasdf@gmail.com-24292f?style=for-the-badge&logo=gmail&logoColor=white)](mailto:dawidfilasdf@gmail.com)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Dawid_Filas-0077b5?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/dawidfilas)
@@ -353,7 +260,5 @@ This project is licensed under the **MIT License** — see the [LICENSE](LICENSE
 <div align="center">
 
 **[🎨 Frontend Code](https://github.com/Weedfi/linguawork-react)** · **[🌐 Live Demo](https://weedfi.github.io/linguawork-react/)** · **[📧 Contact](mailto:dawidfilasdf@gmail.com)**
-
-Built with ☕ in Gdańsk, Poland · 2026
 
 </div>
