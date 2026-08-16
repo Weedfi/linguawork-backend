@@ -259,6 +259,6 @@ This project is licensed under the **MIT License** — see the [LICENSE](LICENSE
 
 <div align="center">
 
-**[🎨 Frontend Code](https://github.com/Weedfi/linguawork-react)** · **[🌐 Live Demo](https://weedfi.github.io/linguawork-react/)** · **[📧 Contact](mailto:dawidfilasdf@gmail.com)**
+**[🎨 Frontend Code](https://github.com/Weedfi/linguawork-react)** · **[🌐 Live Demo](https://weedfi.github.io/linguawork-react/)**
 
 </div>
